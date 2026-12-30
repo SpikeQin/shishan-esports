@@ -1,0 +1,42 @@
+server:
+  compression:
+    enabled: true
+    mime-types: application/json,text/plain
+    min-response-size: 2048
+  address: 127.0.0.1
+  port: 18080
+spring:
+  application:
+    name: ss-gateway
+  cloud:
+    nacos:
+      discovery:
+        enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        ip: 127.0.0.1
+    gateway:
+      # All routes use Path. The unused Weight filter blocks on route refresh
+      # when the first discovery client is created on a Reactor I/O thread.
+      predicate:
+        weight:
+          enabled: false
+      httpclient:
+        connect-timeout: 1500
+        response-timeout: 4s
+      routes:
+        - id: ss-score-stream
+          uri: ws://127.0.0.1:18082
+          predicates:
+            - Path=/ws/matches/**,/ws/events/**
+        - id: ss-account
+          uri: ${SS_ACCOUNT_URI:http://127.0.0.1:18081}
+          predicates:
+            - Path=/account/**
+        - id: ss-arena
+          uri: ${SS_ARENA_URI:http://127.0.0.1:18082}
+          predicates:
+            - Path=/arena/**
+        - id: ss-recommend
+          uri: ${SS_RECOMMEND_URI:http://127.0.0.1:18083}
+          predicates:
+            - Path=/recommend/**

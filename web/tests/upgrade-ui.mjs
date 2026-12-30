@@ -1,0 +1,85 @@
+import {chromium} from 'playwright-core'
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const schema=process.env.SS_SCHEMA
+assert.match(schema||'',/^shishan_arena_test\d+$/)
+const accounts=readFileSync('../.local/'+schema+'-accounts.txt','utf8').trim().split('\n').slice(1).map(s=>s.split('\t'))
+const host='http://127.0.0.1:5173'
+const browser=await chromium.launch({channel:'chrome',headless:true})
+const errors=[]
+try{
+ for(const width of [1440,390,360]){
+  const p=await browser.newPage({viewport:{width,height:940},locale:'zh-CN'})
+  p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(9000)
+  const click=name=>p.getByText(name,{exact:true}).first().click()
+  const close=()=>p.locator('dialog .close').click()
+  async function fit(name){
+    await p.waitForTimeout(180)
+    await p.screenshot({path:'../.local/upgrade-'+name+width+'.png'})
+    const overflow=await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('dialog[open]')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.tagName))
+    assert.deepEqual(overflow,[],name+' '+width)
+  }
+  const login=async user=>{
+   const [,studentNo,password]=accounts.find(row=>row[1]===user)
+   assert.equal((await p.request.post(host+'/api/account/login',{data:{studentNo,password}})).status(),200)
+  }
+  await login('ss01')
+  await p.goto(host+'/#events')
+  await p.waitForSelector('article')
+  await p.getByLabel('搜索赛事或游戏').fill('Faker')
+  await p.locator('article').filter({hasText:'S16'}).waitFor()
+  await p.locator('.search-hits button').first().click()
+  await p.getByText(/选手档案/).first().waitFor()
+  await fit('player')
+  await close()
+  await click('我的战队')
+  await p.getByPlaceholder('搜索战队或选手').fill('Faker')
+  await p.locator('.club-detail').first().click()
+  await p.getByLabel('选择对手').selectOption('3')
+  await p.getByText(/历史交锋/).waitFor()
+  await fit('team')
+  assert.match(p.url(),/#team\/\d+$/)
+  const preferences=async()=>{
+    await p.locator('.account').click()
+    await click('个人中心')
+    await click('兴趣管理')
+    await click('编辑偏好与关注')
+  }
+  await preferences()
+  await p.locator('dialog .pick input').first().check()
+  await fit('prefs')
+  await click('保存偏好')
+  await p.locator('dialog').waitFor({state:'hidden'})
+  await click('首页')
+  await click('为你推荐')
+  assert.equal(await p.getByText('推荐关注',{exact:true}).count(),0)
+  await p.locator('.reason').first().click()
+  await p.locator('.reason-text').waitFor()
+  await fit('explanation')
+  await p.locator('dialog button').filter({hasText:'不感兴趣'}).click()
+  await p.locator('dialog').waitFor({state:'hidden'})
+  await preferences()
+  await click('恢复')
+  await p.getByText('恢复',{exact:true}).waitFor({state:'hidden'})
+  await close()
+  await login('admin')
+  await p.goto(host+'/#admin')
+  await p.reload()
+  await p.waitForSelector('.admin-nav')
+  await click('赛事管理')
+  await click('发布赛事')
+  await p.getByLabel('赛制',{exact:true}).selectOption('DOUBLE')
+  await p.getByLabel('每场局数').selectOption('5')
+  await fit('create')
+  await p.locator('.admin-nav').getByText('赛事管理',{exact:true}).click()
+  await p.locator('summary').first().click()
+  await fit('info')
+  assert.equal(await p.getByText('导出赛事总结',{exact:true}).count(),0)
+  assert.ok(await p.getByText('导出 Excel',{exact:true}).isVisible())
+  await click('申诉裁决')
+  await fit('rulings')
+  await p.close()
+  console.log('New UI search, profiles, comparison, preferences, feedback, tournament forms and streamlined navigation passed',width)
+ }
+ assert.deepEqual(errors,[])
+}finally{await browser.close()}

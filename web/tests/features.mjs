@@ -1,0 +1,121 @@
+import {chromium} from 'playwright-core'
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const schema=process.env.SS_SCHEMA
+assert.match(schema||'',/^shishan_arena_test\d*$/)
+const people=readFileSync('../.local/'+schema+'-accounts.txt','utf8').trim().split('\n').slice(1).map(x=>x.split('\t'))
+const browser=await chromium.launch({channel:'chrome',headless:true})
+const site='http://127.0.0.1:5173'
+const errors=[]
+try{
+ for(const width of [1440,390]){
+ const p=await browser.newPage({viewport:{width,height:940},locale:'zh-CN'})
+ p.setDefaultTimeout(9000)
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('response',r=>{if(r.url().includes('/api/recommend/')&&!r.ok())console.log('Recommendation response',r.status(),new URL(r.url()).pathname)})
+ const click=t=>p.getByText(t,{exact:true}).first().click()
+ const fit=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+ const snap=async id=>{await p.waitForTimeout(500);await fit();await p.screenshot({path:'../.local/'+id+width+'.png'})}
+ async function login(id){
+   const [,user,pw]=people.find(x=>x[1]===id)
+   await click('登录')
+   await p.getByPlaceholder('请输入账号').fill(user)
+   await p.locator('input[type=password]').fill(pw)
+   await p.locator('dialog .accent').click()
+   await p.locator('.account').waitFor()
+ }
+ async function logout(){
+  await p.locator('.account').click()
+  await click('退出登录')
+  await p.locator('.account').waitFor({state:'hidden'})
+ }
+ await p.goto(site)
+ await p.waitForSelector('article')
+ await click('赛事中心')
+ const events=await (await p.request.get(site+'/api/arena/events')).json()
+ const finished=events.find(e=>e.id==='10')
+ await p.getByLabel('比赛日期').fill(finished.startAt.slice(0,10))
+ await p.getByText(finished.name,{exact:true}).first().waitFor()
+ assert.ok(await p.locator('article').count()<events.length)
+ await p.locator('article').filter({hasText:finished.name}).locator('.card').click()
+ await p.waitForSelector('.duel')
+ assert.equal(await p.locator('.duel').count(),3)
+ await snap('tree')
+ await p.locator('.duel').first().click()
+ await p.waitForSelector('.board')
+  await click('返回赛事')
+  await p.waitForSelector('.profiles .duel')
+ await click('积分榜')
+ await p.locator('.ranking-scroll .team-link').first().click()
+ await p.waitForSelector('.result-row')
+ await snap('club')
+ await p.locator('.result-row').first().click()
+  await click('返回战队')
+  await p.waitForSelector('.profiles .result-row')
+ await login('ss02')
+ await p.locator('.account').click()
+ await click('个人中心')
+  await click('编辑资料')
+ await p.getByPlaceholder('输入新昵称').fill('校园选手'+width)
+ await click('保存资料')
+ await p.locator('dialog').waitFor({state:'hidden'})
+ await logout()
+ await login('ss02')
+ assert.equal(await p.locator('.account b').innerText(),'校园选手'+width)
+ await p.locator('.account').click()
+ await click('个人中心')
+  await click('编辑资料')
+ await p.getByPlaceholder('输入新昵称').fill(people.find(x=>x[1]==='ss02')[0])
+ await click('保存资料')
+ await p.locator('dialog').waitFor({state:'hidden'})
+ await logout()
+ await login('admin')
+ await p.locator('.account').click()
+ await click('赛事管理与看板')
+  await p.waitForSelector('.admin-nav')
+  assert.deepEqual(await p.locator('.admin-nav button').allTextContents(),['运营概览','赛事管理','推荐分析','用户管理','系统管理'])
+  assert.equal(await p.getByText('评估推荐',{exact:true}).count(),0)
+ await p.waitForSelector('canvas')
+ assert.equal(await p.locator('canvas').count(),2)
+ await p.locator('.snack').waitFor({state:'hidden'})
+ await snap('overview')
+ await p.getByLabel('看板项目').selectOption('LOL')
+ assert.equal(await p.locator('.metrics h2').first().innerText(),String(events.filter(e=>e.game==='LOL').length))
+ for(const t of ['七日报名','七日访问','赛事访客'])await click(t)
+ await p.locator('.visits button').first().waitFor()
+ assert.equal(await p.locator('.visits button').count(),events.filter(e=>e.game==='LOL').length)
+ await snap('audience')
+ if(width===1440){
+  // Locate an actual rendered bar regardless of how many editions are in the database.
+  const plot=p.locator('.plot canvas').first()
+  await p.waitForTimeout(450)
+  const position=await plot.evaluate(el=>{
+   const {width:w,height:h}=el,pixels=el.getContext('2d').getImageData(0,0,w,h).data
+   for(let x=25;x<w;x++)for(let y=76;y<h-60;y++){
+    const n=(y*w+x)*4
+    if(pixels[n+1]>230&&pixels[n+2]<90&&pixels[n]>150)return {x:x+3,y:y+3}
+   }
+  })
+  assert.ok(position,'访客柱形图未正确渲染')
+  await plot.click({position})
+ }else await p.locator('.visits button').first().click()
+  await p.locator('.profiles .mast').waitFor()
+  await p.goBack()
+  await p.waitForSelector('.admin-nav')
+  await click('推荐分析')
+ await click('评估推荐')
+ await p.waitForSelector('.compare-rate')
+ assert.equal(await p.locator('.track').count(),4)
+  await snap('evaluate')
+  await click('系统管理')
+  await p.waitForSelector('.registry summary')
+  await p.locator('.registry summary').click()
+  await p.waitForSelector('.instances>div')
+  assert.equal(await p.locator('.instances .lime').count(),4)
+  await snap('registry')
+ await logout()
+ await p.close()
+ console.log('UI',width,'passed: filter, bracket, results, profile, charts, evaluation, registry')
+ }
+ assert.deepEqual(errors,[])
+}finally{await browser.close()}

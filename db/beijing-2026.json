@@ -1,0 +1,15 @@
+{
+  "name": "2026 IEM 北京站四强赛",
+  "players": {
+    "MGLZ": ["nin9", "bLitz", "Techno", "910", "cobrazera"],
+    "NAVI": ["Aleksib", "iM", "b1t", "w0nderful", "makazze"],
+    "MOUZ": ["torzsi", "Spinx", "xertioN", "PR", "xelex"],
+    "BB": ["Boombl4", "zorte", "S1ren", "d1Ledez", "Magnojez"]
+  },
+  "matches": [
+    {"date":"2026-11-07","round":"半决赛","a":"MGLZ","b":"NAVI","maps":[["Cache",13,10],["Inferno",13,11]]},
+    {"date":"2026-11-07","round":"半决赛","a":"MOUZ","b":"BB","maps":[["Ancient",13,7],["Mirage",13,8]]},
+    {"date":"2026-11-08","round":"季军赛","a":"NAVI","b":"BB","maps":[["Mirage",13,6],["Ancient",13,9]]},
+    {"date":"2026-11-08","round":"决赛","a":"MGLZ","b":"MOUZ","maps":[["Mirage",5,13],["Dust2",6,13],["Inferno",4,13]]}
+  ]
+}

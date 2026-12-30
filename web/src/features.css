@@ -1,0 +1,78 @@
+.filters{flex-wrap:wrap}
+.player.identity{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 5px;max-width:100%;overflow-wrap:anywhere}
+.player.identity .id-badge{width:20px;height:20px;font-size:11px}
+.club .line h3,.club .team-link{max-width:100%}
+.loading-shell{display:grid;gap:22px;margin:26px 0}
+.loading-shell div{height:clamp(180px,20vw,360px);border-radius:16px;background:linear-gradient(110deg,#14171d 20%,#20262e 44%,#14171d 65%);background-size:220% 100%;animation:glow 1.6s linear infinite}
+@keyframes glow{to{background-position:-220% 0}}
+.honours{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.honours button{padding:13px 18px;background:linear-gradient(110deg,#312c21,#171a21 65%);text-align:left;border:1px solid #4a4231;border-radius:14px;gap:17px;transition:transform .18s}
+.honours button:hover{transform:translateY(-3px);border-color:#ffc971}
+.honours em{color:#ffce76;font-size:23px}
+.honours span{display:grid;gap:6px;margin-right:auto;overflow-wrap:anywhere}
+.honours em{white-space:nowrap;font-weight:800}
+.honours b{font-size:16px}
+.hero-copy{max-width:83%}
+.hero-copy h1{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-right:.2em}
+@media(max-width:740px){.hero .flag span{display:block;padding-left:9px;font-size:10px;letter-spacing:0}.hero-copy{max-width:94%}.heading>.outline{font-size:12px;padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){.loading-shell div{animation:none}}
+.red{color:#ff747e}
+.outage{padding:12px 15px;background:var(--panel);border-left:3px solid #ffbc54}
+.outage button{margin-left:10px}
+.cards .reason{height:20px;max-width:calc(100% - 30px);gap:5px}
+.reason span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reason:hover span{text-decoration:underline}
+.cards.three .save{bottom:85px}
+@media(max-width:740px){.cards.three .save{bottom:auto}.cards .reason{margin:0 8px 9px;max-width:calc(100% - 16px);font-size:11px}}
+.date-pick{display:flex;align-items:center;gap:9px;color:var(--gray);font-size:14px}
+.date-pick input{color-scheme:dark;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:white;font:inherit}
+.panel.ranking-scroll{overflow-x:auto}
+.ranking-scroll table{min-width:650px;white-space:nowrap}
+.ranking-scroll td:nth-child(2){max-width:200px;white-space:normal;overflow-wrap:anywhere}
+.team-link:hover{color:var(--green)}
+.team-link{text-align:left;overflow-wrap:anywhere}
+.clubgrid h3 .team-link,.ranking-scroll .team-link{display:inline-flex;align-items:center;gap:11px;vertical-align:middle}
+.ranking-scroll .team-link{--crest-size:28px}
+.match b{--crest-size:26px}
+.honours button{--crest-size:36px}
+@media(max-width:740px){
+ .match b,.match b:first-of-type{--crest-size:21px;text-align:center;flex-direction:column;justify-content:center}
+ .match b:first-of-type{flex-direction:column-reverse}
+ .honours button{gap:10px;padding:11px 13px}
+}
+.squad-stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line);padding:16px 0}
+.squad-stats span{font-size:13px;color:var(--gray)}
+.squad-stats b{display:block;color:var(--green);font-size:22px;margin-bottom:5px}
+.result-row{text-align:left;line-height:1.8}
+.result-row:hover{color:var(--green)}
+dialog h2,.club h3,.stack h3{overflow-wrap:anywhere}
+.tools .account b{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:640px){.date-pick{font-size:12px}.date-pick input{padding:7px}.tools .account b{max-width:5em}.ranking-scroll table{min-width:550px}}
+
+/* Shared controls and feedback on dark panels */
+dialog{overscroll-behavior:contain}
+button,input,select,textarea,summary{touch-action:manipulation}
+button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{
+ outline:2px solid var(--green);outline-offset:3px
+}
+button:disabled{cursor:not-allowed}
+input::placeholder,textarea::placeholder{color:#99a2b2;opacity:1}
+.empty{min-height:clamp(180px,29vh,290px);padding:24px 12px;gap:16px;line-height:1.65}
+.fixture,.match em,.figures b,.scoreline,.metrics h2,.ranking-scroll td{font-variant-numeric:tabular-nums}
+.confirm-box{width:min(92%,440px);padding:clamp(20px,5vw,30px)}
+.confirm-box form,.confirm-box label{display:grid;gap:18px}
+.confirm-box h2,.confirm-box p{margin:0;overflow-wrap:anywhere}
+.confirm-box h2{font-size:22px}
+.confirm-box p{color:#c7cfdc;line-height:1.7}
+.confirm-box label{gap:8px;font-size:14px}
+.confirm-box textarea{width:100%;min-width:0;max-height:32dvh;line-height:1.55}
+.confirm-box small{justify-self:end;color:var(--gray)}
+.confirm-box .actions{justify-content:flex-end;gap:12px}
+.confirm-box button{min-height:42px;min-width:80px}
+@media(max-width:740px){
+ .actions>.accent,.actions>.outline,.filters>button,.filters>select,.heading>.more,.admin-sub>button{min-height:40px}
+ .club .player{min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

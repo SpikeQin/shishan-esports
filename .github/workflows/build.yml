@@ -1,0 +1,43 @@
+name: Build and test
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            db/package-lock.json
+            web/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Check startup scripts and seed data
+        run: |
+          npm ci --prefix db --no-audit --no-fund
+          node --check start.mjs
+          node --check setup.mjs
+          node db/season.mjs --validate
+          node --test tests/roster.test.mjs
+      - name: Build Vue client
+        run: |
+          npm ci --prefix web --no-audit --no-fund
+          npm run build --prefix web
+      - name: Package Java services and run unit tests
+        run: mvn -B -ntp -f server/pom.xml package

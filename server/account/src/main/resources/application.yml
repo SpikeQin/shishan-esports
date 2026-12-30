@@ -1,0 +1,32 @@
+server:
+  address: 127.0.0.1
+  port: 18081
+spring:
+  application:
+    name: ss-account
+  cloud:
+    nacos:
+      discovery:
+        enabled: ${NACOS_ENABLED:false}
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        ip: 127.0.0.1
+  datasource:
+    url: jdbc:mysql://${SS_DB_HOST:127.0.0.1}:${SS_DB_PORT:3306}/${SS_SCHEMA:shishan_arena}?connectionTimeZone=Asia/Shanghai&characterEncoding=UTF-8
+    username: ${SS_DB_USER:root}
+    password: ${SS_DB_PASSWORD}
+    hikari:
+      connection-init-sql: "SET SESSION time_zone = '+08:00'"
+      maximum-pool-size: 5
+mybatis-plus:
+  global-config:
+    banner: false
+
+springdoc:
+  swagger-ui:
+    supported-submit-methods: []
+    disable-swagger-default-url: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
