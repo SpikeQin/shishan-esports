@@ -1,6 +1,7 @@
 // Read-only release checks for the project database and its portable snapshot.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
+import { previewFile } from './src/brand.js'
 import {resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 const url='http://127.0.0.1:5173/'
@@ -19,7 +20,7 @@ try{
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(7500)
   if(offline)await p.context().setOffline(true)
-  await p.goto(offline?pathToFileURL(resolve('../preview/蚀山电竞-风格预览.html')).href:url)
+  await p.goto(offline?pathToFileURL(resolve('../preview',previewFile)).href:url)
   await p.waitForSelector('.honours button')
   const champions=await p.locator('.honours button').evaluateAll(nodes=>nodes.map(n=>[n.querySelector('b').innerText,n.querySelector('em').innerText]))
   assert.ok(champions.length>=4)

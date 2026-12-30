@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import { previewFile } from './src/brand.js'
 import { mkdirSync,readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
@@ -6,7 +7,7 @@ import assert from 'node:assert/strict'
 
 import {initialTeams} from '../db/rosters-2026.mjs'
 
-const site=process.argv[2]||pathToFileURL(resolve('../preview/蚀山电竞-风格预览.html')).href
+const site=process.argv[2]||pathToFileURL(resolve('../preview',previewFile)).href
 const db=process.env.SS_SCHEMA||'shishan_arena'
 const online=site.startsWith('http')&&!site.includes('5174')
 mkdirSync('../preview',{recursive:true})

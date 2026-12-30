@@ -1,4 +1,5 @@
 import writeXlsxFile from 'write-excel-file'
+import { systemName } from './brand.js'
 import {statusLabel,round} from './state'
 import {games} from './data'
 
@@ -26,5 +27,5 @@ export async function download(a,ranks){
      slots.filter(t=>t.event_id===e.id&&t.status==='FINISHED').length,a.audience?(a.audience.events.find(t=>t.id===e.id)?.visitors||0):'暂无数据']))
  ]
  await writeXlsxFile(sheets.map(s=>s.rows),{sheets:sheets.map(s=>s.name),columns:sheets.map(s=>s.columns),stickyRowsCount:1,
-  fontFamily:'Microsoft YaHei',fontSize:11,fileName:'蚀山电竞-赛事数据.xlsx'})
+  fontFamily:'Microsoft YaHei',fontSize:11,fileName:`${systemName}-赛事数据.xlsx`})
 }

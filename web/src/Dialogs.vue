@@ -1,4 +1,5 @@
 <script setup>
+import { systemName } from './brand.js'
 import {subscribe} from './stream'
 import {ref,watch,computed,onUnmounted,nextTick} from 'vue'
 import GameRows from './GameRows.vue'
@@ -136,7 +137,7 @@ async function action(type,side){
  <Player v-if="modal==='player'" @report="report"/>
  <Discovery edit v-if="modal==='prefs'&&preferences"/>
  <form v-if="modal==='login'||modal==='password'" class="pad stack" @submit.prevent="auth">
-   <h2>{{modal==='password'?'修改密码':signup?'注册校园账号':'登录蚀山电竞'}}</h2>
+   <h2>{{modal==='password'?'修改密码':signup?'注册校园账号':'登录' + systemName}}</h2>
    <label v-if="modal==='login'">学号或账号<input required v-model="account" autocomplete="username" :placeholder="signup?'6 至 20 位数字学号':'请输入账号'"></label>
    <label v-if="signup&&modal==='login'">昵称<input required maxlength="24" v-model="nickname"></label>
    <label>{{modal==='password'?'原密码':'密码'}}<input required v-model="password" type="password" :autocomplete="signup?'new-password':'current-password'" :placeholder="signup?'至少 8 位密码':''"></label>

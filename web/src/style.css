@@ -8,7 +8,7 @@ svg{width:1.3em;height:1.3em;stroke-width:1.85;flex-shrink:0}
 header{background:white;border-bottom:1px solid var(--line)}
 .bar,nav,.tools,.brand,.account,.meta,.meta span,.heading,.stats,.stats span,.row,.flag,.art strong,.match span,.match b,.filters,.search,h2{display:flex;align-items:center}
 .bar{height:76px;gap:6%}
-.brand{font-size:25px;font-weight:1000;font-style:italic;letter-spacing:-1px;white-space:nowrap;-webkit-text-stroke:.7px;gap:7px}
+.brand{font-size:21px;font-weight:1000;font-style:italic;letter-spacing:-1px;white-space:nowrap;-webkit-text-stroke:.7px;gap:7px}
 .brand img{width:44px}
 nav{gap:clamp(25px,3.25vw,57px);height:100%}
 nav button{position:relative;font-size:16px;height:100%;color:#5a5d65;white-space:nowrap}

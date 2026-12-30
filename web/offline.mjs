@@ -1,5 +1,6 @@
 import { readFile,writeFile,mkdir,readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { previewFile } from './src/brand.js'
 
 const read = p=>readFile('dist/'+p,'utf8')
 const folder=resolve('../preview')
@@ -32,4 +33,4 @@ for(const name of ['hero.webp','LOL.webp','VAL.webp','HOK.webp','CS2.webp','mark
 }
 html=html.replace(style[0],()=>'<style>'+css+'</style>').replace('./mark.svg',media['mark.svg'])
   .replace(script[0],()=>'<script>window.SS_DATA='+JSON.stringify(data).replaceAll('<','\\\\u003c')+';window.SS_ASSETS='+JSON.stringify(media)+'</script><script type="module">'+code.replace(/<\/script/gi,'<\\/script')+'</script>')
-await writeFile(resolve(folder,'蚀山电竞-风格预览.html'),html)
+await writeFile(resolve(folder,previewFile),html)

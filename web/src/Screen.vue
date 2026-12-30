@@ -1,4 +1,5 @@
 <script setup>
+import { systemName } from './brand.js'
 import {subscribe} from './stream'
 import {ref,computed,watch,onUnmounted} from 'vue'
 import {Maximize,Minimize,Trophy,ArrowLeft,Radio,Link} from 'lucide-vue-next'
@@ -115,7 +116,7 @@ watch(screenId,async id=>{
   <div v-if="winner" class="champ"><Trophy/>{{event?.champion===winner&&['总决赛','重置决赛','决赛'].includes(round(match))?'冠军':'本场胜方'}}　{{winner}}</div>
   <div class="bottom">
    <button class="outline" @click="tree=!tree">{{tree?'收起':'查看'}}{{match.stage?'对局':'对阵树'}}</button>
-   <span>蚀山电竞　 /　 SHISHAN ESPORTS</span>
+   <span>{{systemName}}　 /　 SHISHAN ESPORTS</span>
   </div>
   <div v-if="tree" class="draw"><Bracket :matches="stages" @open="watchMatch"/></div>
  </div>

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onUnmounted, defineAsyncComponent } from 'vue'
 import {fragment,screenId} from './screen'
+import { systemName } from './brand.js'
 const Screen=defineAsyncComponent(()=>import('./Screen.vue'))
 import { Search, ChevronDown, ChevronRight, ChevronLeft, ArrowRight, Gamepad2, Users, CalendarDays, Trophy, ChartNoAxesCombined, Swords, Sparkles, Clock3, Bookmark, Flame, Medal } from 'lucide-vue-next'
 import Badge from './Badge.vue'
@@ -22,6 +23,10 @@ import ConfirmBox from './ConfirmBox.vue'
 import Dialogs from './Dialogs.vue'
 import './portal.css'
 const pages = ['首页','赛事中心','我的战队','积分榜','我的收藏','赛事管理','执裁工作台','详情','个人中心']
+watch([page, screenId], ([index, matchId]) => {
+  const title = !offline && matchId ? '赛事大屏' : pages[index]
+  document.title = title ? `${title} · ${systemName}` : systemName
+}, { immediate: true })
 const menu=ref(''), slide=ref(0), forMe=ref(false),rankGame=ref('LOL')
 const date=ref('')
 const term=ref(''),game=ref('全部'),status=ref('全部'),searchBox=ref(null)
@@ -208,7 +213,7 @@ onUnmounted(()=>{clearInterval(tick);clearInterval(recovery)})
 <div v-else @click="menu=''" @keydown.esc="menu=''">
 <header>
   <div class="wrap bar">
-    <button class="brand" @click="go(0)"><img :src="asset('mark.svg')" alt="">蚀山电竞</button>
+    <button class="brand" @click="go(0)"><img :src="asset('mark.svg')" alt="">{{systemName}}</button>
     <nav><button v-for="(p,i) in pages.slice(0,4)" :key="p" @click="go(i)" :class="{active:page===i}">{{p}}</button></nav>
     <div class="tools" @click.stop>
       <button aria-label="搜索赛事" @click="search"><Search/></button>
@@ -310,7 +315,7 @@ onUnmounted(()=>{clearInterval(tick);clearInterval(recovery)})
   </Suspense>
   </template>
 </main>
-<footer class="wrap">蚀山电竞 · 校园赛事平台 <span>蚀山制造</span></footer>
+<footer class="wrap">{{systemName}} <span>蚀山制造</span></footer>
 <Dialogs/>
 <ConfirmBox v-if="confirmation"/>
 <div class="snack" role="status" v-if="notice&&!modal">{{notice}}</div>

@@ -6,7 +6,7 @@
 }
 @media(max-width:980px){
  .cards,.cards.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
- .brand{font-size:22px}.brand img{width:38px}.account b,.account svg{display:none}
+ .brand{font-size:18px}.brand img{width:38px}.account b,.account svg{display:none}
  nav{gap:20px}nav button{font-size:15px}
  .hero{height:290px}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#141416bb 0%,transparent 80%);z-index:-1}
  .meta{font-size:13px;gap:10px}.meta span+span{padding-left:10px}
@@ -15,7 +15,7 @@
 }
 @media(max-width:740px){
  .wrap{width:92%}.bar{height:auto;flex-wrap:wrap;padding-top:12px;row-gap:6px}
- .brand{font-size:21px}.tools{font-size:15px;gap:17px}.tools .divider{display:none}.account img{width:32px}
+ .brand{font-size:clamp(14px,4vw,19px)}.tools{font-size:15px;gap:17px}.tools .divider{display:none}.account img{width:32px}
  nav{order:3;width:100%;height:45px;justify-content:space-around}
  nav button.active:after{bottom:2px;height:3px}
  .hero{margin-top:16px;height:240px;border-radius:13px;background-position:58% center}
@@ -42,5 +42,9 @@
  .pad{padding:18px}.panel{font-size:14px}footer{font-size:11px}
 }
 @media(max-width:400px){.details h3{font-size:13px}.details{padding:9px 7px}.heading{gap:8px}.match span:first-child{max-width:48px}h1.long{font-size:21px}}
+@media(max-width:480px){
+ .bar{column-gap:6px}.brand{gap:4px;letter-spacing:-.4px;-webkit-text-stroke:.3px}.brand img{width:28px}
+ .tools{gap:10px;font-size:14px}
+}
 @media(max-width:350px){.cards,.cards.three{grid-template-columns:1fr}.art{aspect-ratio:2}.personal svg,.more svg{display:none}.tools{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
