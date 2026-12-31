@@ -315,7 +315,7 @@ onUnmounted(()=>{clearInterval(tick);clearInterval(recovery)})
   </Suspense>
   </template>
 </main>
-<footer class="wrap">{{systemName}} <span>个人全栈项目 · SpikeQin</span></footer>
+<footer class="wrap">{{systemName}}</footer>
 <Dialogs/>
 <ConfirmBox v-if="confirmation"/>
 <div class="snack" role="status" v-if="notice&&!modal">{{notice}}</div>

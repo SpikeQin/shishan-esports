@@ -26,4 +26,4 @@
 | 王者荣耀 | [成都 AG](https://www.sina.cn/news/detail/5349526627419786.html)、[北京 WB](https://www.sina.cn/news/detail/5331768985256300.html)、[南通 Hero 久竞](https://www.sina.cn/news/detail/5334291740885255.html)、[重庆狼队](https://sina.cn/news/detail/5332479402574397.html) |
 | 反恐精英 2 | [FaZe 在北京站对阵 Falcons 的名单](https://www.hltv.org/matches/2399994/faze-vs-falcons-iem-beijing-2026) |
 
-蚀山制造的四个项目使用小组提供的六名同学，每场由队长和另外四名队员报名。校内比赛的参赛组合、赛果和排期由[课程数据脚本](db/showcase.mjs)编排，积分采用系统的 Elo 规则。
+「蚀山制造」战队的四个游戏分部共用一份[六人名单](db/rosters-2026.mjs)，每场由队长和另外四名队员报名。校内比赛的参赛组合、赛果和排期由[课程数据脚本](db/showcase.mjs)编排，积分采用系统的 Elo 规则。

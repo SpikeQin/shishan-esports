@@ -2,7 +2,7 @@
 
 ## 战队队徽
 
-“蚀山制造”的[项目队徽](web/src/crests/crest-shishan.webp)以荧光绿日蚀、山峰和白色闪电组成，闪电勾出字母 S。站点左上角的品牌标识保持原样。
+「蚀山制造」战队的[队徽](web/src/crests/crest-shishan.webp)以荧光绿日蚀、山峰和白色闪电组成，闪电勾出字母 S。站点左上角的品牌标识保持原样。
 
 [队名映射](web/src/crests.json)按游戏和完整队名匹配，重名的不同分部可分别设置。队徽采用透明 WebP，保存在 [web/src/crests](web/src/crests)，构建后由本站提供。离线预览内嵌同一批文件。没有队徽的自建战队沿用居中缩写。
 

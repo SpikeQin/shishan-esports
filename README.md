@@ -1,8 +1,6 @@
 # 蚀山电竞赛事管理系统
 
-**个人全栈项目** · [SpikeQin](https://github.com/SpikeQin)
-
-我独立开发了这套校园电竞赛事管理系统，负责 [Vue 3 前端](web)、[Spring Cloud 后端](server)和 [MySQL 数据库设计](db/schema.sql)。
+蚀山电竞赛事管理系统面向校园电竞赛事，提供赛程管理、实时战报和个性化推荐。系统采用 [Vue 3 前端](web)和 [Spring Cloud 后端](server)，赛事数据存储在 [MySQL](db/schema.sql) 中。
 
 队长提交五人名单后，管理员审核报名、抽签并安排赛程。裁判逐局录分，观众可以在大屏实时查看比分。比赛结束后，系统自动更新晋级结果和 Elo 积分。
 
@@ -95,4 +93,4 @@ mvn -B -ntp -f server/pom.xml test
 
 [GitHub Actions](.github/workflows/build.yml) 运行赛季与账号检查、前端构建和 Java 单元测试。数据库初始化、浏览器联调和压力测试在本地独立环境执行，详见[测试说明](docs/usage.md#测试与校验)。
 
-「蚀山制造」是演示数据中的参赛战队。俱乐部标识、赛事数据及其他第三方素材的来源分别见[素材说明](artwork.md)与[参赛阵容资料](ROSTERS.md)。
+俱乐部标识、赛事数据及其他第三方素材的来源分别见[素材说明](artwork.md)与[参赛阵容资料](ROSTERS.md)。
